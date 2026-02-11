@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Ryze AI: Deterministic UI Generator
+A sophisticated AI-powered agent that converts natural language intent into working UI code using a fixed, deterministic component library. This system follows a "Claude-Code" style for UI generation, emphasizing safety, reproducibility, and incremental editing.
++3
 
-## Getting Started
+🚀 Live Demo
+Deployed App: https://ai-generator-gilt.vercel.app/
 
-First, run the development server:
+🛠 Architecture Overview
+The application is built with a modern full-stack architecture designed for high-performance AI orchestration:
++1
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Frontend: React/Next.js (App Router) with Tailwind CSS for a professional, responsive three-panel dashboard.
++1
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Backend: Next.js API Routes (Edge Runtime compatible) utilizing the Groq SDK and Llama 3.3 70B for rapid, high-reasoning UI synthesis.
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+Component Registry: A centralized, strict manifest of allowed UI elements that prevents hallucinated code or unauthorized styling.
++3
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+🧠 Agent Design & Prompts
+To satisfy the requirement that a single LLM call is not acceptable, this system implements an explicit 3-step reasoning chain:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+Planner: Interprets the user's natural language intent, determines the necessary layout structure, and selects the appropriate components from the whitelist.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Generator: Converts the structured plan into valid, React-compatible JSON. It enforces strict nesting rules (e.g., Cards must live within Grids) and maps props accurately.
++1
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+Explainer: Provides a plain-English justification for every design choice, ensuring the user understands the "why" behind the UI.
+
+🧱 Deterministic Component System
+Safety and visual consistency are mandatory. The AI is strictly prohibited from creating new components or generating custom CSS.
++3
+
+
+Allowed Library includes: 
+
+Layout: LayoutContainer, MainContent, Grid.
+
+Navigation: Sidebar, Navbar.
+
+Data & Content: Card, Table, Button.
+
+⚡ Key Features
+
+Live Preview: Real-time rendering of the AI's generated JSON schema into a functional UI.
++1
+
+
+Incremental Edits: Supports "edit awareness"—modifying specific components without rewriting the entire application state.
++1
+
+
+Version Rollback: A robust state history allows users to return to any previous iteration of their UI.
++1
+
+
+Safety Whitelisting: Built-in validation ensures that even if the LLM attempts to output unauthorized code, the system filters it out before rendering.
++1
+
+📝 Known Limitations
+
+Fixed Styling: Users cannot currently request custom hex codes or specific pixel-level padding as it violates the deterministic constraint.
+
+
+Component Scope: Complex interactive components (e.g., multi-step forms) are limited by the current pre-defined registry.
+
+🔮 Future Improvements
+
+Streaming Responses: Implementation of Server-Sent Events (SSE) for real-time "typing" of the UI code.
+
+
+Visual Diff View: A side-by-side comparison between the current version and the previous iteration.
+
+
+Static Analysis: Adding a layer to lint the AI-generated JSON before it reaches the component renderer.
