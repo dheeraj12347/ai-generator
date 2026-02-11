@@ -1,4 +1,6 @@
 Ryze AI: Deterministic UI Generator
+
+
 A sophisticated AI-powered agent that converts natural language intent into working UI code using a fixed, deterministic component library. This system follows a "Claude-Code" style for UI generation, emphasizing safety, reproducibility, and incremental editing.
 +3
 
